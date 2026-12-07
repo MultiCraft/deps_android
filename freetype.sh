@@ -4,7 +4,7 @@ FREETYPE_VERSION=2.15.0
 
 . ./sdk.sh
 
-stamp_check "freetype-${1:-full}" "$FREETYPE_VERSION" freetype.sh libpng.sh harfbuzz.sh && exit 0
+stamp_check "freetype-${1:-full}" "$FREETYPE_VERSION" freetype.sh harfbuzz.sh && exit 0
 
 mkdir -p output/freetype/lib/$TARGET_ABI
 mkdir -p deps; cd deps
@@ -49,11 +49,9 @@ cmake .. \
 	-DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK/build/cmake/android.toolchain.cmake" \
 	-DFT_DISABLE_BZIP2=TRUE \
 	-DFT_DISABLE_BROTLI=TRUE \
-	-DFT_REQUIRE_PNG=TRUE \
+	-DFT_DISABLE_PNG=TRUE \
 	-DFT_REQUIRE_ZLIB=TRUE \
-	$HARFBUZZ_FLAGS \
-	-DPNG_LIBRARY="$ANDR_ROOT/output/libpng/lib/$TARGET_ABI/libpng.a" \
-	-DPNG_PNG_INCLUDE_DIR="$ANDR_ROOT/output/libpng/include"
+	$HARFBUZZ_FLAGS
 
 cmake --build . -j
 

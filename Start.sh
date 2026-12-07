@@ -48,7 +48,6 @@ if [[ "$OSTYPE" == linux* ]]; then
 	./luajit.sh
 fi
 ./libjpeg.sh
-./libpng.sh
 ./freetype.sh bootstrap
 ./harfbuzz.sh
 ./freetype.sh
