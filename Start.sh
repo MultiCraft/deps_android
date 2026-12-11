@@ -1,7 +1,7 @@
 #!/bin/bash -e
 
 # List of ARCH'es
-ARCHS=("armv7" "arm64" "x86_64")
+ARCHS=("armv7" "armv7ve" "arm64" "x86_64")
 
 for ARCH in "${ARCHS[@]}"; do
 echo "Building for ARCH: $ARCH"

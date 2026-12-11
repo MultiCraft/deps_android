@@ -23,6 +23,12 @@ case "$ARCH" in
 		export TARGET_NAME=android-arm
 		export ANDROID_ABI="$TARGET_ABI with NEON"
 		export TARGET=armv7a-linux-androideabi ;;
+	"armv7ve")
+		### ARMv7 with the hardware divide, which Cortex-A9 and older lack, in a folder of its own
+		export TARGET_ABI=armeabi-v7a-ve
+		export TARGET_NAME=android-arm
+		export ANDROID_ABI="armeabi-v7a with NEON"
+		export TARGET=armv7a-linux-androideabi ;;
 	"arm64")
 		### toolchain config for ARM64
 		export TARGET_ABI=arm64-v8a
@@ -43,6 +49,10 @@ esac
 export API=23
 export CFLAGS="-Ofast -flto -fPIC -fvisibility=hidden -ffunction-sections -fdata-sections -D__ANDROID_MIN_SDK_VERSION__=$API -D__FILE__=__FILE_NAME__ -Wno-deprecated-ofast -Wno-builtin-macro-redefined"
 export CFLAGS_NO_FAST="-O3 -fPIC -D__ANDROID_MIN_SDK_VERSION__=$API"
+# Not in CFLAGS_NO_FAST: LuaJIT gives them to its host compiler too
+if [ "$ARCH" = armv7ve ]; then
+	CFLAGS="$CFLAGS -march=armv7ve"
+fi
 export CXXFLAGS="$CFLAGS -fvisibility-inlines-hidden -fexceptions -frtti"
 export NATIVE_API_LEVEL="android-$API"
 

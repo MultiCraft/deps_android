@@ -7,7 +7,7 @@ LIBNOGG_VERSION=1.18
 stamp_check libnogg "$LIBNOGG_VERSION" libnogg.sh && exit 0
 
 case "$ARCH" in
-	armv7|arm64) SIMD=-DENABLE_ASM_ARM_NEON ;;
+	armv7|armv7ve|arm64) SIMD=-DENABLE_ASM_ARM_NEON ;;
 	x86_64) SIMD=-DENABLE_ASM_X86_SSE2 ;;
 esac
 

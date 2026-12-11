@@ -18,7 +18,7 @@ fi
 
 cd luajit-src
 
-if [ $TARGET_ABI == armeabi-v7a ];
+if [ "${ANDROID_ABI%% *}" == armeabi-v7a ];
 then
 	HOST_CC="clang -m32"
 else

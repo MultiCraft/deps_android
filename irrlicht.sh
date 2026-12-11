@@ -16,7 +16,7 @@ export SDL_PATH="$OUTPUT_PATH/libSDL/"
 $ANDROID_NDK/ndk-build -j \
 	NDEBUG=1 \
 	LOCAL_CPP_FEATURES="rtti exceptions" \
-	APP_ABI="$TARGET_ABI" \
+	APP_ABI="${ANDROID_ABI%% *}" \
 	APP_PLATFORM=android-"$API" \
 	APP_CFLAGS="$CFLAGS -DNO_IRR_COMPILE_WITH_JPG_WRITER_ -I$OUTPUT_PATH/boringssl/include" \
 	APP_CXXFLAGS="$CXXFLAGS -std=gnu++17" \
@@ -28,7 +28,7 @@ rm -rf ../../../../../output/irrlicht/include
 cp -r ../../../include ../../../../../output/irrlicht/include
 # update lib
 rm -rf ../../../../../output/irrlicht/lib/$TARGET_ABI/libIrrlicht.a
-cp ../../../lib/Android-SDL/$TARGET_ABI/libIrrlicht.a ../../../../../output/irrlicht/lib/$TARGET_ABI/libIrrlicht.a
+cp ../../../lib/Android-SDL/${ANDROID_ABI%% *}/libIrrlicht.a ../../../../../output/irrlicht/lib/$TARGET_ABI/libIrrlicht.a
 # update shaders
 rm -rf ../../../../../output/irrlicht/shaders
 cp -r ../../../media/Shaders ../../../../../output/irrlicht/shaders
