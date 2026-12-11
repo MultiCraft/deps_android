@@ -49,6 +49,10 @@ esac
 export API=23
 export CFLAGS="-Ofast -flto -fPIC -fvisibility=hidden -ffunction-sections -fdata-sections -D__ANDROID_MIN_SDK_VERSION__=$API -D__FILE__=__FILE_NAME__ -Wno-deprecated-ofast -Wno-builtin-macro-redefined"
 export CFLAGS_NO_FAST="-O3 -fPIC -D__ANDROID_MIN_SDK_VERSION__=$API"
+# Thumb-2, which CMake and ndk-build pick on their own, but configure and plain $CC do not
+if [ "$ARCH" = armv7 ] || [ "$ARCH" = armv7ve ]; then
+	CFLAGS="$CFLAGS -mthumb"
+fi
 # Not in CFLAGS_NO_FAST: LuaJIT gives them to its host compiler too
 if [ "$ARCH" = armv7ve ]; then
 	CFLAGS="$CFLAGS -march=armv7ve"
