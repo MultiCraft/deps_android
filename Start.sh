@@ -54,6 +54,7 @@ fi
 ./libSDL.sh
 ./boringssl.sh
 ./irrlicht.sh
+./irrlicht.sh IrrlichtMt
 ./oboe.sh
 ./openal.sh
 ./nghttp2.sh
