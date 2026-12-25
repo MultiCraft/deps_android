@@ -1,6 +1,6 @@
 #!/bin/bash -e
 
-SDL_VERSION=3.4.10-RPC
+SDL_VERSION=3.5.2-RPC
 
 . ./sdk.sh
 
